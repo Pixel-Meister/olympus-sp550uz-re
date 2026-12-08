@@ -1,0 +1,4 @@
+{"id":1,"load_addr":0,"name":"SAN_E_321_1100_0000_0000.BIN","note":"pinned by fwtool init","sha256":"716fb9cf1a59c6e9269f361e8a32fc7c063975b247132fbc2144ad452eb94f14","size":8739184}
+{"id":2,"load_addr":0,"name":"SAN_E_321_1100_unscrambled.bin","note":"pinned by fwtool init","sha256":"9ddf04e63a9efa869bdf55191f3f1f39310509a7ca7bc1e823be565938eb2723","size":8739184}
+{"id":3,"load_addr":1073741824,"name":"sp550uz_v1.1_section1_code.bin","note":"pinned by fwtool init","sha256":"29f5a486a2aec0a9810db7ddde9952324d4b07803725b453cb390c49375f30a6","size":4149416}
+{"id":4,"load_addr":1077891336,"name":"sp550uz_v1.1_section2_ndata.bin","note":"pinned by fwtool init","sha256":"38e30f72a126dabac3866ebf7f08c0d5a128d997a167fdbdfa32d174f973f7c4","size":4589568}

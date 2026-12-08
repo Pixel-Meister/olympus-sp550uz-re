@@ -1,0 +1,12 @@
+{"confidence":"verified","id":12,"name":"CardHostTransferDesc","size":8,"summary":"Card Host per-slot transfer descriptor indexed at *DAT_40014270 (0x40013394 / 0x40022C1C)."}
+{"confidence":"verified","id":10,"name":"DispPlaneConfig","size":24,"summary":"24-byte display plane descriptor consumed by disp_set_plane0_cfg (0x402E6A18) & disp_set_plane1_osd_cfg (0x402E707C)."}
+{"confidence":"verified","id":11,"name":"Section2ResourceDirEntry","size":16,"summary":"Section 2 ('42!C') 35-entry flash resource directory entry spanning 802 sectors (410,624 B)."}
+{"confidence":"verified","id":9,"name":"SubcpuMbxMsg","size":6,"summary":"uITRON Mailbox 1 message posted by rtos_task02_subcpu_rx_loop (0x400113C0) on Sub-CPU RX."}
+{"confidence":"verified","id":8,"name":"SubcpuTxPacket","size":8,"summary":"7-byte Sub-CPU (2316G01TFV) command/response packet passed to subcpu_send_cmd_locked (0x401212AC) & subcpu_send_packet_sync (0x40010FB8)."}
+{"confidence":"verified","id":1,"name":"intc_source_desc_t","size":8,"summary":"64-entry peripheral IRQ source descriptor array at 0x41F9B694 (stride 8)."}
+{"confidence":"verified","id":2,"name":"uitron_ctsk_t","size":24,"summary":"uITRON T_CTSK creation packet passed as r1 to rtos_cre_tsk (0x40001148)."}
+{"confidence":"verified","id":7,"name":"uitron_cyc_t","size":40,"summary":"16-entry uITRON cyclic timer descriptor array (stride 0x28) managed by 0x400047E4..0x40004B14."}
+{"confidence":"verified","id":5,"name":"uitron_flg_t","size":24,"summary":"13-entry uITRON event-flag descriptor array (stride 0x18) managed by 0x400025FC..0x40002888."}
+{"confidence":"verified","id":6,"name":"uitron_mbx_t","size":36,"summary":"7-entry uITRON mailbox descriptor array (stride 0x24) managed by 0x40002B44..0x40002E44."}
+{"confidence":"verified","id":4,"name":"uitron_sem_t","size":24,"summary":"59-entry uITRON semaphore descriptor array (stride 0x18) managed by 0x4000449C..0x40004768."}
+{"confidence":"verified","id":3,"name":"uitron_tcb_t","size":116,"summary":"27-entry RTOS Task Control Block array (stride 0x74) managed by 0x40001148..0x40002320."}

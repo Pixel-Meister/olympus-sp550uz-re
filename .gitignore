@@ -1,0 +1,30 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Multi-Agent Workspace Logs
+.agents/
+
+# Local SQLite workbench & Ghidra/JDK cache (rebuild via `python3 tools/fwtool.py load`)
+.cache/
+firmware.db
+db/firmware.db
+db/auto/
+
+# Proprietary OEM firmware binaries & documentation (not redistributed)
+Resources/firmware/*.bin
+Resources/firmware/*.BIN
+Resources/firmware/*.xml
+Resources/firmware/*.html
+Resources/Manual/*.pdf
+
+# Large OEM Installers (>100MB exceeds GitHub push limits)
+Resources/Firmware Updater/*.exe
+*.exe
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

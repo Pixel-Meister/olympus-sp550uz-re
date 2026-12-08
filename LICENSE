@@ -1,0 +1,14 @@
+# Licensing
+
+This repository is dual-licensed according to content type:
+
+1. **Software, Tools, Scripts, and Database Schema — MIT License**
+   All source code, tooling, scripts, and SQL schema definitions (`tools/`, `Resources/scripts/`, `schema.sql`, and any code snippets in documentation) are licensed under the **MIT License**. See [`LICENSE-MIT`](LICENSE-MIT).
+
+2. **Documentation, Hardware Reference, Teardown Photography, and Reverse-Engineering Knowledge Base — CC-BY-SA-4.0**
+   All documentation (`docs/`, `Resources/notes/`, `*.md`), PCB teardown photography (`Resources/photos/`), and curated JSONL knowledge-base datasets (`db/*.jsonl`) are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International Public License (CC-BY-SA-4.0)**. See [`LICENSE-CC-BY-SA-4.0`](LICENSE-CC-BY-SA-4.0).
+
+## Trademarks & Third-Party Assets
+
+- *Olympus*, *TruePic*, *Sanyo*, *Zoran*, *COACH*, *Samsung*, *OneNAND*, *NEC*, *ROHM*, *Panasonic*, and *Kopin* are trademarks or product names of their respective owners. Their mention is strictly descriptive for hardware identification and interoperability research.
+- Proprietary Olympus firmware binaries and OEM instruction manuals are **not** included in this repository.

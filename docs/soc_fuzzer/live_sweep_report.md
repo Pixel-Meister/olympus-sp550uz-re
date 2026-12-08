@@ -1,0 +1,258 @@
+# Live Read-Only MMIO Sweep Report (2026-12-05)
+
+Target: Olympus SP-550UZ `v1.104` (`/dev/sg0`, USB PTP mode, `IRQ 0x04` hook at `0x41F9B6B4` -> `0x4060F80C`, self-disarming).
+
+## Summary
+- Total live 32-bit reads completed: **1659** (`0` denied, `0` fault-suspect/timeouts)
+- **Tier A** (stock-read registers in safe blocks): **324** read, **159** non-zero, **165** zero
+- **Tier U** (unreferenced word slots in known extents): **1335** read, **22** non-zero discoveries, **1313** zero
+
+## `SYS_CLK` Live State in Stock USB PTP Mode (`0xF0000000`)
+
+| Address | Name | Live Value |
+|---|---|---|
+| `0xf0000004` | `SYS_PLL_CTRL` | `0x00171011` |
+| `0xf0000008` | `SYS_CLK_DIV_SEL` | `0x00011802` |
+| `0xf000000c` | `SYS_CLK_BUS_DIV` | `0x00000303` |
+| `0xf0000010` | `SYS_CLK_GATE0` | `0x00011110` |
+| `0xf0000014` | `SYS_CLK_GATE1` | `0x11031131` |
+| `0xf000001c` | `SYS_CLK_PERI_DIV0` | `0x00000001` |
+| `0xf0000020` | `SYS_CLK_PERI_DIV1` | `0x00000101` |
+| `0xf0000024` | `SYS_CLK_PERI_DIV2` | `0x00001114` |
+| `0xf0000028` | `SYS_CLK_PERI_DIV3` | `0x01010101` |
+| `0xf000002c` | `SYS_CLK_MOD_GATE0` | `0x00000002` |
+| `0xf0000030` | `SYS_CLK_MOD_GATE1` | `0x00000000` |
+| `0xf0000034` | `SYS_CLK_MOD_GATE2` | `0x00000000` |
+| `0xf0000038` | `SYS_CLK_MOD_GATE3` | `0x00000003` |
+| `0xf0000040` | `SYS_CLK_MOD_GATE5` | `0x00000000` |
+| `0xf0000044` | `SYS_CLK+0x44` | `0x00000000` |
+| `0xf0000048` | `SYS_CLK+0x48` | `0x00000000` |
+| `0xf000004c` | `SYS_CLK+0x4c` | `0x00000000` |
+| `0xf0000050` | `SYS_CLK+0x50` | `0x00000000` |
+| `0xf0000054` | `SYS_CLK+0x54` | `0x00000000` |
+| `0xf0000058` | `SYS_CLK+0x58` | `0x00000000` |
+| `0xf000005c` | `SYS_CLK+0x5c` | `0x00000000` |
+| `0xf0000060` | `SYS_CLK+0x60` | `0x00000000` |
+| `0xf0000064` | `SYS_CLK+0x64` | `0x00000000` |
+| `0xf0000068` | `SYS_CLK+0x68` | `0x00000000` |
+| `0xf000006c` | `SYS_CLK+0x6c` | `0x00000000` |
+| `0xf0000070` | `SYS_CLK+0x70` | `0x00000000` |
+| `0xf0000074` | `SYS_CLK+0x74` | `0x00000000` |
+| `0xf0000078` | `SYS_CLK+0x78` | `0x00000000` |
+| `0xf000007c` | `SYS_CLK+0x7c` | `0x00000000` |
+| `0xf0000080` | `SYS_CLK+0x80` | `0x00000000` |
+
+## Per-Block Coverage Summary
+
+| Peripheral | Base | Tier A (non-zero / total) | Tier U (non-zero / total) |
+|---|---|---|---|
+| `SYS_CLK` | `0xf0000000` | 11 / 14 | 0 / 16 |
+| `PERI_01_02` | `0xf0010000` | 1 / 1 | 0 / 16 |
+| `PERI_01_02` | `0xf0020000` | 1 / 1 | 1 / 16 |
+| `MEM_FILL` | `0xf0030000` | 2 / 2 | 5 / 29 |
+| `GPIO_PINMUX` | `0xf0080000` | 3 / 17 | 0 / 65 |
+| `DMA_ISP_10` | `0xf0100000` | 21 / 27 | 2 / 291 |
+| `ISP_11` | `0xf0110000` | 20 / 53 | 1 / 268 |
+| `ISP_12` | `0xf0120000` | 5 / 20 | 1 / 41 |
+| `ISP_13` | `0xf0130000` | 2 / 23 | 0 / 19 |
+| `ISP_15` | `0xf0150000` | 13 / 25 | 2 / 24 |
+| `ISP_17` | `0xf0170000` | 0 / 0 | 2 / 16 |
+| `DISP_18` | `0xf0180000` | 12 / 32 | 1 / 25 |
+| `ISP_19` | `0xf0190000` | 54 / 63 | 0 / 38 |
+| `AUDIO_1A` | `0xf01a0000` | 13 / 40 | 0 / 17 |
+| `MEDIA_1B` | `0xf01b0000` | 0 / 5 | 1 / 40 |
+| `ISP_1C` | `0xf01c0000` | 0 / 0 | 6 / 396 |
+| `PERI_1F` | `0xf01f0000` | 1 / 1 | 0 / 18 |
+
+## Undocumented Live Registers (Non-Zero Tier U Discoveries: 22)
+
+Word-aligned slots inside known peripheral extents that had no static Section 1 reference in `firmware.db` (`read_sites=0`, `write_sites=0`) yet returned non-zero values on live hardware:
+
+| Address | Block | Offset | Live Value |
+|---|---|---|---|
+| `0xf0020020` | `PERI_01_02` | `+0x020` | `0x00000001` |
+| `0xf0030000` | `MEM_FILL` | `+0x000` | `0x00000050` |
+| `0xf0030010` | `MEM_FILL` | `+0x010` | `0x311C0001` |
+| `0xf0030054` | `MEM_FILL` | `+0x054` | `0x0000121D` |
+| `0xf0030084` | `MEM_FILL` | `+0x084` | `0x00000180` |
+| `0xf003009c` | `MEM_FILL` | `+0x09c` | `0x00000001` |
+| `0xf0100560` | `DMA_ISP_10` | `+0x560` | `0x0007C000` |
+| `0xf0100564` | `DMA_ISP_10` | `+0x564` | `0x00000002` |
+| `0xf01103fc` | `ISP_11` | `+0x3fc` | `0x00000001` |
+| `0xf01200e0` | `ISP_12` | `+0x0e0` | `0x00000011` |
+| `0xf0150100` | `ISP_15` | `+0x100` | `0x00001000` |
+| `0xf0150108` | `ISP_15` | `+0x108` | `0x0EA51675` |
+| `0xf0170050` | `ISP_17` | `+0x050` | `0x0FFF0000` |
+| `0xf0170068` | `ISP_17` | `+0x068` | `0x0FFF0000` |
+| `0xf018005c` | `DISP_18` | `+0x05c` | `0x00000001` |
+| `0xf01b0080` | `MEDIA_1B` | `+0x080` | `0x004F2200` |
+| `0xf01c06d4` | `ISP_1C` | `+0x6d4` | `0x00001FFF` |
+| `0xf01c06d8` | `ISP_1C` | `+0x6d8` | `0x00000FFF` |
+| `0xf01c06dc` | `ISP_1C` | `+0x6dc` | `0x00000FAD` |
+| `0xf01c06e0` | `ISP_1C` | `+0x6e0` | `0x00000FFF` |
+| `0xf01c06e4` | `ISP_1C` | `+0x6e4` | `0x00000080` |
+| `0xf01c06e8` | `ISP_1C` | `+0x6e8` | `0x00000002` |
+
+## Non-Zero Tier A Readbacks (159)
+
+| Address | Block | Name | Live Value |
+|---|---|---|---|
+| `0xf0000004` | `SYS_CLK` | `SYS_PLL_CTRL` | `0x00171011` |
+| `0xf0000008` | `SYS_CLK` | `SYS_CLK_DIV_SEL` | `0x00011802` |
+| `0xf000000c` | `SYS_CLK` | `SYS_CLK_BUS_DIV` | `0x00000303` |
+| `0xf0000010` | `SYS_CLK` | `SYS_CLK_GATE0` | `0x00011110` |
+| `0xf0000014` | `SYS_CLK` | `SYS_CLK_GATE1` | `0x11031131` |
+| `0xf000001c` | `SYS_CLK` | `SYS_CLK_PERI_DIV0` | `0x00000001` |
+| `0xf0000020` | `SYS_CLK` | `SYS_CLK_PERI_DIV1` | `0x00000101` |
+| `0xf0000024` | `SYS_CLK` | `SYS_CLK_PERI_DIV2` | `0x00001114` |
+| `0xf0000028` | `SYS_CLK` | `SYS_CLK_PERI_DIV3` | `0x01010101` |
+| `0xf000002c` | `SYS_CLK` | `SYS_CLK_MOD_GATE0` | `0x00000002` |
+| `0xf0000038` | `SYS_CLK` | `SYS_CLK_MOD_GATE3` | `0x00000003` |
+| `0xf0010000` | `PERI_01_02` | `PERI01_SDRAM_TIMING0` | `0x0000003A` |
+| `0xf0020000` | `PERI_01_02` | `PERI02_SDRAM_TIMING1` | `0x210F2105` |
+| `0xf0030020` | `MEM_FILL` | `MEM_FILL_CTRL` | `0x00138200` |
+| `0xf0030080` | `MEM_FILL` | `MEM_FILL_GLOBAL_CFG` | `0x00000001` |
+| `0xf0080020` | `GPIO_PINMUX` | `GPIOPINMUX_R020_RW` | `0x00000011` |
+| `0xf0080030` | `GPIO_PINMUX` | `GPIO_PORT1_PINMUX` | `0x00800000` |
+| `0xf0080060` | `GPIO_PINMUX` | `GPIO_PORT3_DIR_DATA` | `0x00155555` |
+| `0xf0100000` | `DMA_ISP_10` | `DMAISP10_R000_RW` | `0x00700170` |
+| `0xf0100004` | `DMA_ISP_10` | `DMAISP10_R004_RW` | `0x112F112F` |
+| `0xf0100008` | `DMA_ISP_10` | `DMAISP10_R008_RW` | `0x05401110` |
+| `0xf0100010` | `DMA_ISP_10` | `DMAISP10_R010_RW` | `0x05401110` |
+| `0xf0100014` | `DMA_ISP_10` | `DMAISP10_R014_RW` | `0x05401110` |
+| `0xf0100020` | `DMA_ISP_10` | `DMAISP10_R020_RW` | `0x01100000` |
+| `0xf0100024` | `DMA_ISP_10` | `DMAISP10_R024_RW` | `0x00020104` |
+| `0xf010004c` | `DMA_ISP_10` | `DMAISP10_R04C_RW` | `0x000000F0` |
+| `0xf0100104` | `DMA_ISP_10` | `DMAISP10_R104_RW` | `0x00004002` |
+| `0xf0100134` | `DMA_ISP_10` | `DMAISP10_R134_RW` | `0x0FFF00FF` |
+| `0xf0100138` | `DMA_ISP_10` | `DMAISP10_R138_RW` | `0x0910006C` |
+| `0xf010013c` | `DMA_ISP_10` | `DMAISP10_R13C_RW` | `0x0910006C` |
+| `0xf0100140` | `DMA_ISP_10` | `DMAISP10_R140_RW` | `0x09E2006C` |
+| `0xf0100144` | `DMA_ISP_10` | `DMAISP10_R144_RW` | `0x09E2006C` |
+| `0xf0100154` | `DMA_ISP_10` | `DMAISP10_R154_RW` | `0x01010000` |
+| `0xf0100158` | `DMA_ISP_10` | `DMAISP10_R158_RW` | `0x03C3E03C` |
+| `0xf0100200` | `DMA_ISP_10` | `DMAISP10_R200_RW` | `0x000FFFFF` |
+| `0xf0100204` | `DMA_ISP_10` | `DMAISP10_R204_RW` | `0x000FFFFF` |
+| `0xf0100500` | `DMA_ISP_10` | `DMAISP10_R500_RW` | `0x0861020C` |
+| `0xf0100550` | `DMA_ISP_10` | `DMAISP10_R550_RO` | `0x00010045` |
+| `0xf010055c` | `DMA_ISP_10` | `DMAISP10_R55C_RO` | `0x005F02E4` |
+| `0xf0110004` | `ISP_11` | `ISP11_R004_RW` | `0xF1000000` |
+| `0xf0110148` | `ISP_11` | `ISP11_R148_RW` | `0x02000200` |
+| `0xf011014c` | `ISP_11` | `ISP11_R14C_RW` | `0x02000200` |
+| `0xf0110158` | `ISP_11` | `ISP11_R158_RW` | `0x00000FFF` |
+| `0xf011021c` | `ISP_11` | `ISP11_R21C_RW` | `0x00000008` |
+| `0xf0110404` | `ISP_11` | `ISP11_SCALER_IN_SIZE` | `0x01E002D0` |
+| `0xf0110408` | `ISP_11` | `ISP11_SCALER_OUT_SIZE` | `0x00020002` |
+| `0xf0110410` | `ISP_11` | `ISP11_R410_RW` | `0x007F0071` |
+| `0xf0110414` | `ISP_11` | `ISP11_R414_RW` | `0x01000100` |
+| `0xf0110418` | `ISP_11` | `ISP11_R418_RW` | `0x00AF00D0` |
+| `0xf0110424` | `ISP_11` | `ISP11_R424_RW` | `0x000001FF` |
+| `0xf0110468` | `ISP_11` | `ISP11_R468_RW` | `0x00000026` |
+| `0xf011046c` | `ISP_11` | `ISP11_R46C_RW` | `0x0000004B` |
+| `0xf0110470` | `ISP_11` | `ISP11_R470_RW` | `0x0000000F` |
+| `0xf0110474` | `ISP_11` | `ISP11_R474_RW` | `0x000001EA` |
+| `0xf0110478` | `ISP_11` | `ISP11_R478_RW` | `0x000001D6` |
+| `0xf011047c` | `ISP_11` | `ISP11_R47C_RW` | `0x00000040` |
+| `0xf0110480` | `ISP_11` | `ISP11_R480_RW` | `0x00000040` |
+| `0xf0110484` | `ISP_11` | `ISP11_R484_RW` | `0x000001CA` |
+| `0xf0110488` | `ISP_11` | `ISP11_R488_RW` | `0x000001F6` |
+| `0xf01200c0` | `ISP_12` | `ISP12_R0C0_RW` | `0x007BBE00` |
+| `0xf01200d0` | `ISP_12` | `ISP12_R0D0_RW` | `0x007BC000` |
+| `0xf01200e4` | `ISP_12` | `ISP12_R0E4_RW` | `0x00000001` |
+| `0xf01200f4` | `ISP_12` | `ISP12_R0F4_RO` | `0x007BBE00` |
+| `0xf01200fc` | `ISP_12` | `ISP12_R0FC_RO` | `0x007BC000` |
+| `0xf0130014` | `ISP_13` | `ISP13_R014_RW` | `0x01000100` |
+| `0xf0130064` | `ISP_13` | `ISP13_R064_RW` | `0x01000100` |
+| `0xf0150020` | `ISP_15` | `ISP15_R020_RW` | `0x00000011` |
+| `0xf0150024` | `ISP_15` | `ISP15_R024_RW` | `0x000E1010` |
+| `0xf0150030` | `ISP_15` | `ISP15_R030_RW` | `0x1CE70010` |
+| `0xf0150034` | `ISP_15` | `ISP15_R034_RW` | `0x1193176F` |
+| `0xf015004c` | `ISP_15` | `ISP15_R04C_RW` | `0x00772600` |
+| `0xf0150050` | `ISP_15` | `ISP15_R050_RW` | `0x00776480` |
+| `0xf0150054` | `ISP_15` | `ISP15_R054_RW` | `0x000007D0` |
+| `0xf0150058` | `ISP_15` | `ISP15_R058_RW` | `0x02000000` |
+| `0xf015007c` | `ISP_15` | `ISP15_R07C_RW` | `0x00001011` |
+| `0xf0150080` | `ISP_15` | `ISP15_R080_RW` | `0x00000801` |
+| `0xf01500b0` | `ISP_15` | `ISP15_R0B0_RO` | `0x03ED03ED` |
+| `0xf01500b4` | `ISP_15` | `ISP15_R0B4_RO` | `0x03ED03ED` |
+| `0xf01500c8` | `ISP_15` | `ISP15_R0C8_RO` | `0x00772694` |
+| `0xf018000c` | `DISP_18` | `DISP18_WIN_YSTART` | `0x00000060` |
+| `0xf0180068` | `DISP_18` | `DISP_PLANE0_WIDTH` | `0x00000168` |
+| `0xf018006c` | `DISP_18` | `DISP_PLANE0_HEIGHT` | `0x000001E0` |
+| `0xf0180070` | `DISP_18` | `DISP_PLANE0_STRIDE` | `0x00000100` |
+| `0xf0180074` | `DISP_18` | `DISP18_R074_RW` | `0x00000002` |
+| `0xf0180078` | `DISP_18` | `DISP_PLANE0_BASE0` | `0x00138200` |
+| `0xf018007c` | `DISP_18` | `DISP_PLANE0_BASE1` | `0x00138200` |
+| `0xf0180084` | `DISP_18` | `DISP_PLANE0_BLEND_FLAGS` | `0x000001FF` |
+| `0xf0180090` | `DISP_18` | `DISP18_R090_RO` | `0x00000001` |
+| `0xf01800ac` | `DISP_18` | `DISP_PLANE1_STRIDE` | `0x00000100` |
+| `0xf01800c0` | `DISP_18` | `DISP_PLANE1_POS` | `0x000001FF` |
+| `0xf01800c8` | `DISP_18` | `DISP18_R0C8_RO` | `0x00000001` |
+| `0xf0190000` | `ISP_19` | `ISP19_R000_RW` | `0x0000700D` |
+| `0xf019000c` | `ISP_19` | `ISP19_R00C_RW` | `0x1F1F3F3F` |
+| `0xf0190020` | `ISP_19` | `ISP19_PLANE0_BASE0` | `0x00138200` |
+| `0xf0190024` | `ISP_19` | `ISP19_PLANE0_BASE1` | `0x00138200` |
+| `0xf0190028` | `ISP_19` | `ISP19_PLANE0_STRIDE` | `0x00000168` |
+| `0xf0190034` | `ISP_19` | `ISP19_R034_RW` | `0x00000100` |
+| `0xf0190038` | `ISP_19` | `ISP19_R038_RW` | `0x008D077D` |
+| `0xf019003c` | `ISP_19` | `ISP19_R03C_RW` | `0x00100102` |
+| `0xf0190040` | `ISP_19` | `ISP19_R040_RW` | `0x00000060` |
+| `0xf0190044` | `ISP_19` | `ISP19_R044_RW` | `0x00000200` |
+| `0xf0190068` | `ISP_19` | `ISP19_R068_RW` | `0x006802CF` |
+| `0xf019006c` | `ISP_19` | `ISP19_R06C_RW` | `0x00140105` |
+| `0xf0190070` | `ISP_19` | `ISP19_R070_RW` | `0x00000100` |
+| `0xf0190074` | `ISP_19` | `ISP19_R074_RW` | `0x00000100` |
+| `0xf0190088` | `ISP_19` | `ISP19_OSD1_STRIDE` | `0x0000002D` |
+| `0xf0190098` | `ISP_19` | `ISP19_R098_RW` | `0x008D077D` |
+| `0xf019009c` | `ISP_19` | `ISP19_R09C_RW` | `0x00110102` |
+| `0xf01900a0` | `ISP_19` | `ISP19_R0A0_RW` | `0x00000030` |
+| `0xf01900a4` | `ISP_19` | `ISP19_R0A4_RW` | `0x00000100` |
+| `0xf01900c8` | `ISP_19` | `ISP19_R0C8_RW` | `0x008D077D` |
+| `0xf01900d0` | `ISP_19` | `ISP19_R0D0_RW` | `0x00000030` |
+| `0xf01900d4` | `ISP_19` | `ISP19_R0D4_RW` | `0x00000100` |
+| `0xf01900e0` | `ISP_19` | `ISP19_SCANOUT_LATCH0` | `0x00010FFF` |
+| `0xf01900e4` | `ISP_19` | `ISP19_SCANOUT_LATCH1` | `0x000101FF` |
+| `0xf0190134` | `ISP_19` | `ISP19_OSD_FMT_CTRL` | `0x00001000` |
+| `0xf0190140` | `ISP_19` | `ISP19_OSD1_ALPHA_LO` | `0x88888880` |
+| `0xf0190144` | `ISP_19` | `ISP19_OSD1_ALPHA_HI` | `0x84888888` |
+| `0xf0190148` | `ISP_19` | `ISP19_OSD2_ALPHA_LO` | `0x88888880` |
+| `0xf019014c` | `ISP_19` | `ISP19_OSD2_ALPHA_HI` | `0x88888888` |
+| `0xf0190180` | `ISP_19` | `ISP19_R180_RW` | `0x4D00FF00` |
+| `0xf0190184` | `ISP_19` | `ISP19_R184_RW` | `0x78BFE195` |
+| `0xf0190188` | `ISP_19` | `ISP19_R188_RW` | `0x7B3D280B` |
+| `0xf019018c` | `ISP_19` | `ISP19_R18C_RW` | `0x1D311B63` |
+| `0xf0190190` | `ISP_19` | `ISP19_R190_RW` | `0xD6000000` |
+| `0xf0190194` | `ISP_19` | `ISP19_R194_RW` | `0x0095AFAC` |
+| `0xf0190198` | `ISP_19` | `ISP19_R198_RW` | `0x4A030732` |
+| `0xf019019c` | `ISP_19` | `ISP19_R19C_RW` | `0x7F06030C` |
+| `0xf01901a0` | `ISP_19` | `ISP19_R1A0_RW` | `0x7F000000` |
+| `0xf01901a4` | `ISP_19` | `ISP19_R1A4_RW` | `0x001D1296` |
+| `0xf01901a8` | `ISP_19` | `ISP19_R1A8_RW` | `0xA90000F9` |
+| `0xf01901ac` | `ISP_19` | `ISP19_R1AC_RW` | `0xEC0000FF` |
+| `0xf01901b0` | `ISP_19` | `ISP19_R1B0_RW` | `0x4D00FF00` |
+| `0xf01901b4` | `ISP_19` | `ISP19_R1B4_RW` | `0x78BFE195` |
+| `0xf01901b8` | `ISP_19` | `ISP19_R1B8_RW` | `0x7B3D280B` |
+| `0xf01901bc` | `ISP_19` | `ISP19_R1BC_RW` | `0x1D311B63` |
+| `0xf01901c0` | `ISP_19` | `ISP19_R1C0_RW` | `0xD6000000` |
+| `0xf01901c4` | `ISP_19` | `ISP19_R1C4_RW` | `0x0095AFAC` |
+| `0xf01901c8` | `ISP_19` | `ISP19_R1C8_RW` | `0x4A030732` |
+| `0xf01901cc` | `ISP_19` | `ISP19_R1CC_RW` | `0x7F06030C` |
+| `0xf01901d0` | `ISP_19` | `ISP19_R1D0_RW` | `0x7F000000` |
+| `0xf01901d4` | `ISP_19` | `ISP19_R1D4_RW` | `0x001D1296` |
+| `0xf01901d8` | `ISP_19` | `ISP19_R1D8_RW` | `0xA90000F9` |
+| `0xf01901dc` | `ISP_19` | `ISP19_R1DC_RW` | `0xEC0000FF` |
+| `0xf01901f0` | `ISP_19` | `ISP19_R1F0_RW` | `0x00000031` |
+| `0xf01a0000` | `AUDIO_1A` | `AUDIO1A_R000_RW` | `0x00000140` |
+| `0xf01a0004` | `AUDIO_1A` | `AUDIO1A_R004_RW` | `0x000000F6` |
+| `0xf01a0008` | `AUDIO_1A` | `AUDIO1A_R008_RW` | `0x00192200` |
+| `0xf01a000c` | `AUDIO_1A` | `AUDIO1A_R00C_RW` | `0x00192200` |
+| `0xf01a0020` | `AUDIO_1A` | `AUDIO1A_R020_RW` | `0x00000001` |
+| `0xf01a0024` | `AUDIO_1A` | `AUDIO1A_R024_RW` | `0x00000080` |
+| `0xf01a0028` | `AUDIO_1A` | `AUDIO1A_R028_RW` | `0x00000100` |
+| `0xf01a002c` | `AUDIO_1A` | `AUDIO1A_R02C_RW` | `0x000000A0` |
+| `0xf01a0034` | `AUDIO_1A` | `AUDIO1A_R034_RW` | `0x00000001` |
+| `0xf01a0038` | `AUDIO_1A` | `AUDIO1A_R038_RW` | `0x00000140` |
+| `0xf01a003c` | `AUDIO_1A` | `AUDIO1A_R03C_RW` | `0x00000001` |
+| `0xf01a004c` | `AUDIO_1A` | `AUDIO1A_R04C_RW` | `0x000001FF` |
+| `0xf01a0058` | `AUDIO_1A` | `AUDIO1A_R058_RO` | `0x00000007` |
+| `0xf01f0008` | `PERI_1F` | `PERI1F_STATUS` | `0x00A80009` |

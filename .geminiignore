@@ -1,0 +1,20 @@
+# Heavy / low-signal paths for agents (use `python3 tools/fwtool.py` to query `firmware.db`)
+.git/
+.agents/
+.cache/
+firmware.db
+db/auto/
+Resources/Firmware Updater/
+Resources/Manual/
+Resources/captures/
+Resources/photos/
+Resources/firmware/
+__pycache__/
+*.pyc
+*.bin
+*.BIN
+*.pcap
+*.pdf
+*.png
+*.jpg
+*.html
